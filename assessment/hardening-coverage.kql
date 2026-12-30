@@ -1,0 +1,28 @@
+// hardening-coverage | XDR | DeviceTvmSecureConfigurationAssessment, DeviceTvmSecureConfigurationAssessmentKB, DeviceInfo
+// Purpose: Shows coverage of hardening controls for clients, servers and domain controllers in one table.
+// Note: One query replaces a separate query per control and scope: 6 controls x 3 scopes.
+// Note: Matching uses Microsoft recommendation names. Check the Settings column after each product update.
+// Note: Add domain controller names if DeviceRoles is empty in your tenant.
+// Status: parser-checked, not run on live telemetry.
+let DomainControllers = dynamic(["<DOMAIN_CONTROLLER_1>","<DOMAIN_CONTROLLER_2>"]);
+let Scope = DeviceInfo
+    | where Timestamp > ago(7d)
+    | summarize arg_max(Timestamp, DeviceType, DeviceRoles) by DeviceId, DeviceName
+    | extend Ring = case(tostring(DeviceRoles) has "DomainController" or DeviceName in~ (DomainControllers), "3-DomainController", DeviceType == "Server", "2-Server", "1-Client")
+    | project DeviceId, Ring;
+DeviceTvmSecureConfigurationAssessmentKB
+| extend Control = case(
+    ConfigurationName has "channel binding", "1 LDAP channel binding",
+    ConfigurationName has "LDAP" and ConfigurationName has "signing", "2 LDAP signing",
+    ConfigurationName has "delegation" and ConfigurationName has_any ("privileged","sensitive"), "4 Privileged delegation",
+    ConfigurationName has "delegation", "3 Kerberos delegation",
+    ConfigurationName has "Credential Guard", "5 Credential Guard",
+    ConfigurationName has_any ("password never expires","password not required","pre-authentication","reversible"), "6 Account attributes",
+    "")
+| where isnotempty(Control)
+| project ConfigurationId, ConfigurationName, Control
+| join kind=inner (DeviceTvmSecureConfigurationAssessment | where IsApplicable == true) on ConfigurationId
+| join kind=inner Scope on DeviceId
+| summarize Devices=dcount(DeviceId), Failing=dcountif(DeviceId, IsCompliant == false), Settings=make_set(ConfigurationName,10), Sample=make_set_if(DeviceName, IsCompliant == false, 10) by Control, Ring
+| extend PercentCompliant = round(100.0 * (Devices - Failing) / Devices, 1)
+| order by Control asc, Ring asc

@@ -1,0 +1,9 @@
+// risky-account-setting-changes | XDR | IdentityDirectoryEvents
+// Purpose: Watches changes that weaken an account: delegation, password rules and service principal names.
+// Note: An approved change should have a ticket. A change without one is an incident lead.
+// Status: parser-checked, not run on live telemetry.
+IdentityDirectoryEvents
+| where Timestamp > ago(30d)
+| where ActionType has_any ("Delegation","Password Never Expires","Password Not Required","SPN")
+| project Timestamp, ActionType, Actor=coalesce(AccountUpn, AccountName), TargetAccountDisplayName, TargetAccountUpn, TargetDeviceName, SourceDevice=DeviceName, DestinationDeviceName, AdditionalFields, ReportId
+| order by Timestamp desc

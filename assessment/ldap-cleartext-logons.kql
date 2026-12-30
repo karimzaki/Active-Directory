@@ -1,0 +1,8 @@
+// ldap-cleartext-logons | XDR | IdentityLogonEvents
+// Purpose: Finds accounts whose passwords cross the network in clear text over LDAP.
+// Note: Treat each account as exposed: fix the application first, then rotate the password.
+// Status: parser-checked, not run on live telemetry.
+IdentityLogonEvents
+| where Timestamp > ago(30d) and LogonType =~ "LDAP cleartext"
+| summarize Logons=count(), Sources=make_set(DeviceName,20), SourceAddresses=make_set(IPAddress,20), DomainControllers=make_set(DestinationDeviceName,10), LastSeen=max(Timestamp) by AccountName, AccountDomain, Application
+| order by Logons desc
