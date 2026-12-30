@@ -1,6 +1,6 @@
 # Move a domain controller, time and DHCP without a bad Monday
 
-We replaced an old server that did three jobs: it checked sign-ins (domain controller), it set the time for the whole network, and it gave computers their network addresses (DHCP). A mistake in any of them stops everybody. This guide treats them as three separate moves. In each move, the first steps are the ones you can undo quickly.
+An old server often does three jobs: it checks sign-ins (domain controller), it sets the time for the whole network, and it gives computers their network addresses (DHCP). A mistake in any of them stops everybody. This guide treats them as three separate moves. In each move, the first steps are the ones you can undo quickly.
 
 <details>
 <summary><b>Words used on this page</b></summary>
