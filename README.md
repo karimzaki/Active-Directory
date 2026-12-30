@@ -1,8 +1,8 @@
 # Active Directory: harden it, then move it
 
-> Audit mode is not a delay. It is the only time the environment tells you the truth for free.
+> Make Active Directory harder to attack, and replace old servers safely.
 
-Active Directory projects fail when a correct setting meets an unknown dependency. This repository holds the order I use: measure, name the dependency, fix it, enforce, and keep a reversible step at every stage.
+Active Directory still checks passwords in most companies, even when mail and files are in the cloud. Its old settings make several attacks easy. This repository explains which settings to change, how to find the systems that will complain, and how to replace an old domain controller with a way back at every step.
 
 ## Start here
 

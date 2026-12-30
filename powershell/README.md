@@ -1,6 +1,19 @@
 # PowerShell
 
-> Both scripts read. Neither writes to the directory.
+> Two read-only scripts for evidence before and after a change.
+
+## In plain words
+
+Two scripts that read information and report it. They change nothing in Active Directory.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| LDAP | The protocol that applications use to read Active Directory |
+
+</details>
 
 | Script | Purpose |
 |---|---|

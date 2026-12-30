@@ -1,6 +1,23 @@
 # NTLM: from audit to block
 
-> You cannot block what you have not named.
+> How to find everything that still uses an old sign-in method, then block it.
+
+## In plain words
+
+NTLM is an old Windows sign-in method. Attackers can capture and reuse it. Microsoft recommends its replacement, Kerberos. You cannot simply switch NTLM off, because some backup jobs, printers and old applications still use it without telling anyone. This guide shows how to find them, fix them one by one, and then block NTLM.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| NTLM | Old Windows sign-in method that attackers can misuse |
+| Kerberos | The newer and preferred Windows sign-in method |
+| LDAP | The protocol that applications use to read Active Directory |
+| SPN | Service principal name: tells Kerberos which account runs a service |
+| Managed identity | An Azure account for a program. No password to store |
+
+</details>
 
 ## The approach
 

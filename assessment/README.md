@@ -1,6 +1,19 @@
 # Evidence queries
 
-> One table beats eighteen screenshots.
+> Four queries that show whether the hardening really works.
+
+## In plain words
+
+These four queries show the real state of your computers and domain controllers. They replace manual checks and screenshots. Run them before the project to see the problem, and after each step to prove progress.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| NTLM | Old Windows sign-in method that attackers can misuse |
+
+</details>
 
 | Query | Answers |
 |---|---|

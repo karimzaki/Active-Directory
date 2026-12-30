@@ -1,6 +1,21 @@
 # Move a domain controller, time and DHCP without a bad Monday
 
-> Do the cheapest reversible step first.
+> How to replace a server that everybody depends on, with a way back at every step.
+
+## In plain words
+
+We replaced an old server that did three jobs: it checked sign-ins (domain controller), it set the time for the whole network, and it gave computers their network addresses (DHCP). A mistake in any of them stops everybody. This guide treats them as three separate moves. In each move, the first steps are the ones you can undo quickly.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| PDC Emulator | The domain controller that sets the time and handles some password work |
+| FSMO | Special single-owner roles of domain controllers |
+| DHCP | The service that gives network addresses to computers |
+
+</details>
 
 ## Scope
 

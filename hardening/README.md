@@ -1,6 +1,22 @@
 # Six controls, three rings
 
-> Six settings remove many of the easy paths. The order decides whether anyone notices.
+> Six settings that close common attacks on Active Directory, and a safe order to apply them.
+
+## In plain words
+
+Active Directory is the system that checks user names and passwords inside a company. Its older default settings allow several well-known attacks. This guide covers six settings that close them. The difficult part is not the setting. It is finding the old printer or application that will stop working. So the guide gives an order: measure first, fix the old systems, then enforce.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| NTLM | Old Windows sign-in method that attackers can misuse |
+| Kerberos | The newer and preferred Windows sign-in method |
+| LDAP | The protocol that applications use to read Active Directory |
+| Credential Guard | Windows feature that protects passwords in memory |
+
+</details>
 
 ## Controls
 
