@@ -1,0 +1,10 @@
+// risky-account-setting-changes | XDR | IdentityDirectoryEvents
+// Purpose: Watches changes that weaken an account: delegation, password rules and service principal names.
+// Note: An approved change should have a ticket. A change without one is an incident lead.
+IdentityDirectoryEvents
+| where Timestamp > ago(30d)
+// The action names in Defender for Identity are full sentences, so the query looks for words inside them.
+| where ActionType has_any ("Delegation","Password Never Expires","Password Not Required","SPN")
+// Actor made the change. TargetAccount was changed.
+| project Timestamp, ActionType, Actor=coalesce(AccountUpn, AccountName), TargetAccountDisplayName, TargetAccountUpn, TargetDeviceName, SourceDevice=DeviceName, DestinationDeviceName, AdditionalFields, ReportId
+| order by Timestamp desc

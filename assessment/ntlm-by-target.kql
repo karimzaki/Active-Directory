@@ -1,0 +1,10 @@
+// ntlm-by-target | XDR | IdentityLogonEvents
+// Purpose: Ranks NTLM use by target so each dependency gets an owner.
+// Note: Needs Defender for Identity and NTLM auditing (event 8004) for a complete target name.
+IdentityLogonEvents
+| where Timestamp > ago(14d) and Protocol =~ "Ntlm"
+// The target name can be in either column, depending on the event. Accounts that end with $ are computers.
+| extend Target = coalesce(TargetDeviceName, DestinationDeviceName), IsMachineAccount = AccountName endswith "$"
+// ActiveDays separates a daily job from something that happened once.
+| summarize Logons=count(), Failed=countif(ActionType == "LogonFailed"), Accounts=dcount(AccountName), Sources=dcount(DeviceName), SampleAccounts=make_set(AccountName,10), SampleSources=make_set(DeviceName,10), ActiveDays=dcount(bin(Timestamp,1d)), LastSeen=max(Timestamp) by Target, IsMachineAccount
+| order by Accounts desc, Logons desc
