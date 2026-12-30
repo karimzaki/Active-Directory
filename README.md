@@ -2,6 +2,13 @@
 
 Active Directory still checks passwords in most companies, even when mail and files are in the cloud. Its old settings make several attacks easy. This repository explains which settings to change, how to find the systems that will complain, and how to replace an old domain controller with a way back at every step.
 
+## Portfolio and publishing
+
+- [Project and concept showcase](portfolio/README.md) — curated project briefs, WordPress article outlines and LinkedIn descriptions.
+- [Master portfolio catalog](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/catalog.md) — cross-repository project index and publication workflow.
+
+Technical resources remain the source of truth. Portfolio entries are drafts for review, not claims of public release or production validation.
+
 ## Where to start
 
 1. Run the read-only [baseline script](powershell/Get-ADHardeningBaseline.ps1).
